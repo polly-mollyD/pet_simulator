@@ -15,6 +15,8 @@ from PySide6.QtCore import QThread, Signal
 from PySide6.QtGui import (
     QColor, QTextBlockFormat, QTextCharFormat, QTextCursor
 )
+from src.memory import load_messages, save_messages
+
 
 
 class ReplyWorker(QThread):
@@ -85,6 +87,8 @@ class ChatWindow(QWidget):
                 ),
             }
         ]
+
+        self.messages.extend(load_messages())
 
         self.setStyleSheet("""
             QWidget {
@@ -174,6 +178,7 @@ class ChatWindow(QWidget):
             "content": reply,
         })
         self.add_message("Cat", reply)
+        save_messages(self.messages)
 
 
     def receive_error(self, error):
