@@ -4,6 +4,8 @@ Desktop Pet is a Python desktop companion built with PySide6. It places an anima
 
 The project combines sprite animation, automatic behavior, mouse interaction, and a conversational companion powered by Ollama.
 
+![Cat animation demo](assets/docs/animation.gif)
+
 ## Features
 
 - **Animated companion:** 13 animation states, detailed in the table below.
@@ -18,23 +20,23 @@ The project combines sprite animation, automatic behavior, mouse interaction, an
 
 ### Animation states
 
-Random selection uses weights totaling **100**. Percentages below describe the chance at a random selection, not the percentage of time spent in a state. Transition-only states have a random selection chance of 0%. Previews are sample frames rendered with the application's animation player.
+Random selection uses weights totaling **100**. Percentages below describe the chance at a random selection, not the percentage of time spent in a state. Transition-only states have a random selection chance of 0%. Previews use GIFs for the supplied animations and static frames for the remaining states. Documentation images are stored in `assets/docs/states/`.
 
-| State | Probability of appearance | Special instructions / transitions | Duration | Sample frame |
+| State | Probability of appearance | Special instructions / transitions | Duration | Preview |
 | --- | --- | --- | --- | --- |
-| Idle (`IDLE`) | 5% (weight 5) | Initial state at startup; also entered after stretching or waking up. | 2 seconds | ![Idle cat](assets/docs/states/idle.png) |
-| Walk (`WALK`) | 35% (weight 35) | Moves horizontally and turns at screen boundaries. No required preceding state. | 8 seconds | ![Walking cat](assets/docs/states/walk.png) |
-| Run (`RUN`) | 10% (weight 10) | Moves horizontally at twice the walking speed and turns at screen boundaries. | 4 seconds | ![Running cat](assets/docs/states/run.png) |
-| Sit (`SIT`) | 10% (weight 10) | No required preceding state or special follow-up transition. | 4 seconds | ![Sitting cat](assets/docs/states/sit.png) |
-| Lie down (`LAY`) | 15% (weight 15) | Plays once, then selects `SLEEP1` or `SLEEP2` with equal probability. Does not require sitting first. | Until animation ends (about 0.96 seconds) | ![Cat lying down](assets/docs/states/lay.png) |
+| Idle | 5% | Initial state at startup; also entered after stretching or waking up. | 2 seconds | ![Idle cat](assets/docs/states/idle.gif) |
+| Walk | 35% | Moves horizontally and turns at screen boundaries. No required preceding state. | 8 seconds | ![Walking cat animation](assets/docs/states/walk.gif) |
+| Run | 10% | Moves horizontally at twice the walking speed and turns at screen boundaries. | 4 seconds | ![Running cat](assets/docs/states/run.gif) |
+| Sit | 10% | No required preceding state or special follow-up transition. | 4 seconds | ![Sitting cat](assets/docs/states/sit.png) |
+| Lie down (`LAY`) | 15% | Plays once, then selects `SLEEP1` or `SLEEP2` with equal probability. Does not require sitting first. | Until animation ends (about 0.96 seconds) | ![Cat lying down](assets/docs/states/lay.gif) |
 | Sleep, pose 1 (`SLEEP1`) | 0% randomly; 50% after `LAY` | Entered only after lying down; proceeds to `WAKE_UP` when its timer ends. | 15 seconds | ![Sleeping cat pose 1](assets/docs/states/sleep1.png) |
 | Sleep, pose 2 (`SLEEP2`) | 0% randomly; 50% after `LAY` | Entered only after lying down; proceeds to `WAKE_UP` when its timer ends. | 15 seconds | ![Sleeping cat pose 2](assets/docs/states/sleep2.png) |
-| Wake up (`WAKE_UP`) | 0% randomly; always after sleep | Plays the lying-down animation in reverse once, then returns to `IDLE`. | Until animation ends (about 0.96 seconds) | ![Cat waking up](assets/docs/states/wake_up.png) |
-| Stretch (`STRETCH`) | 5% (weight 5) | Plays once, then returns to `IDLE`. | Until animation ends (about 1.56 seconds) | ![Stretching cat](assets/docs/states/stretch.png) |
-| Meow (`MEOW`) | 5% (weight 5) | Includes a visual effect; no audio playback. | 1 second | ![Meowing cat](assets/docs/states/meow.png) |
-| Scratch (`ITCH`) | 5% (weight 5) | No required preceding state or special follow-up transition. | 2 seconds | ![Scratching cat](assets/docs/states/itch.png) |
-| Groom, pose 1 (`LICK1`) | 5% (weight 5) | No required preceding state or special follow-up transition. | 3 seconds | ![Grooming cat pose 1](assets/docs/states/lick1.png) |
-| Groom, pose 2 (`LICK2`) | 5% (weight 5) | No required preceding state or special follow-up transition. | 3 seconds | ![Grooming cat pose 2](assets/docs/states/lick2.png) |
+| Wake up | 0% randomly; always after sleep | Plays the lying-down animation in reverse once, then returns to `IDLE`. | Until animation ends (about 0.96 seconds) | ![Cat waking up](assets/docs/states/wake_up.png) |
+| Stretch | 5% | Plays once, then returns to `IDLE`. | Until animation ends (about 1.56 seconds) | ![Stretching cat](assets/docs/states/stretch.gif) |
+| Meow | 5% | Includes a visual effect; no audio playback. | 1 second | ![Meowing cat](assets/docs/states/meow.gif) |
+| Scratch (`ITCH`) | 5% | No required preceding state or special follow-up transition. | 2 seconds | ![Scratching cat](assets/docs/states/itch.gif) |
+| Groom, pose 1 (`LICK1`) | 5% | No required preceding state or special follow-up transition. | 3 seconds | ![Grooming cat pose 1](assets/docs/states/lick1.gif) |
+| Groom, pose 2 (`LICK2`) | 5% | No required preceding state or special follow-up transition. | 3 seconds | ![Grooming cat pose 2](assets/docs/states/lick2.gif) |
 
 Timed states return to random selection when their duration ends, except sleep, which always leads to waking up. Random selection can select the current state again, extending the activity.
 
